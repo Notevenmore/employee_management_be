@@ -17,7 +17,6 @@ class DatabaseSeeder extends Seeder
     {
         $faker = Faker::create();
 
-        // ---------- USERS ----------
         $roles = ['admin', 'staff'];
         for ($i = 1; $i <= 5; $i++) {
             DB::table('users')->insert([
@@ -31,13 +30,10 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // ---------- COMPANY STRUCTURES ----------
-        // Head office
         DB::table('company_structures')->insert([
             ['name' => 'Head Office', 'parent_id' => null, 'created_at' => now(), 'updated_at' => now()]
         ]);
 
-        // Departments
         $departments = ['Finance', 'HR', 'IT', 'Marketing'];
         foreach ($departments as $index => $dept) {
             DB::table('company_structures')->insert([
